@@ -1,0 +1,22 @@
+local url = "https://pastebin.com/raw/5URLxS1N"
+
+local function safeLoad()
+    local success, response = pcall(function()
+        return game:HttpGet(url, true)
+    end)
+
+    if not success or not response then
+        warn("Failed to fetch script")
+        return
+    end
+
+    local loadSuccess, err = pcall(function()
+        loadstring(response)()
+    end)
+
+    if not loadSuccess then
+        warn("Loadstring error:", err)
+    end
+end
+
+safeLoad()
